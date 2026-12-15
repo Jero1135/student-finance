@@ -10,6 +10,10 @@ Student Finance helps college students answer a practical question: how much mon
 2. **Monthly dashboard.** Show income, outflows, spending by category, and what is left to spend for the selected month. Calculate the ending balance as the opening balance plus recorded income minus recorded outflows. Carry the previous month's ending balance into the next month, including across months without transactions. Start with a zero balance until the user records money already available or starts logging income.
 3. **Monthly category budgets.** Set spending limits for categories such as groceries and entertainment. Show the limit, amount spent, and amount remaining for each budgeted category in the selected month. Use the recorded outflows to measure progress. Category limits guide spending and leave the dashboard balance calculation based on recorded transactions.
 
+## Automatic paycheck tithing
+
+Set aside 10% of each paycheck, rounded to the nearest cent. Count the set-aside as an outflow when calculating the spendable balance and show the total in a Tithing card for the selected budget month.
+
 ## Reminder and constraints
 
 - Use a recurring calendar reminder every two weeks to prompt manual entry when Student Finance is closed. Reminder delivery comes from the user's calendar.

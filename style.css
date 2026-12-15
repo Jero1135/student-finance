@@ -209,8 +209,32 @@ h2 {
   gap: 1.25rem;
 }
 
-.workspace, .budgets {
+.workspace, .budget-section {
   margin-top: 1.25rem;
+}
+
+.budget-section {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.tithing-total {
+  margin: 1rem 0 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.tithing-total dt {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.tithing-total dd {
+  color: var(--navy);
+  font-size: 1.65rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .card {
@@ -439,6 +463,12 @@ input[aria-invalid="true"] {
 
 .over-budget .budget-remaining {
   color: var(--error);
+}
+
+@media (max-width: 50rem) {
+  .budget-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 40rem) {

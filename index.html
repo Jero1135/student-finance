@@ -108,36 +108,49 @@
         </section>
       </div>
 
-      <section class="card budgets" aria-labelledby="budgets-heading">
-        <h2 id="budgets-heading">Monthly budgets</h2>
-        <p id="budget-storage-error" class="storage-error" role="alert" hidden></p>
-        <div class="budget-layout">
-          <form id="budget-form" novalidate>
-            <div class="field">
-              <label for="budget-month">Budget month</label>
-              <input id="budget-month" type="month" placeholder="YYYY-MM"
-                     aria-describedby="budget-month-error" required>
-              <p id="budget-month-error" class="error" role="alert"></p>
+      <div class="budget-section">
+        <section class="card" aria-labelledby="budgets-heading">
+          <h2 id="budgets-heading">Monthly budgets</h2>
+          <p id="budget-storage-error" class="storage-error" role="alert" hidden></p>
+          <div class="budget-layout">
+            <form id="budget-form" novalidate>
+              <div class="field">
+                <label for="budget-month">Budget month</label>
+                <input id="budget-month" type="month" placeholder="YYYY-MM"
+                       aria-describedby="budget-month-error" required>
+                <p id="budget-month-error" class="error" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="budget-category">Budget category</label>
+                <select id="budget-category" required></select>
+              </div>
+              <div class="field">
+                <label for="budget-limit">Spending limit (USD)</label>
+                <input id="budget-limit" type="text" inputmode="decimal" placeholder="0.00"
+                       autocomplete="off" aria-describedby="budget-limit-error" required>
+                <p id="budget-limit-error" class="error" role="alert"></p>
+              </div>
+              <button type="submit">Save limit</button>
+            </form>
+            <div>
+              <p id="budget-status" class="transaction-status" role="status"></p>
+              <p id="budget-empty-state" class="empty-state">Set a spending limit to start tracking a category.</p>
+              <ul id="budget-list" class="budget-list" aria-label="Category budgets"></ul>
             </div>
-            <div class="field">
-              <label for="budget-category">Budget category</label>
-              <select id="budget-category" required></select>
-            </div>
-            <div class="field">
-              <label for="budget-limit">Spending limit (USD)</label>
-              <input id="budget-limit" type="text" inputmode="decimal" placeholder="0.00"
-                     autocomplete="off" aria-describedby="budget-limit-error" required>
-              <p id="budget-limit-error" class="error" role="alert"></p>
-            </div>
-            <button type="submit">Save limit</button>
-          </form>
-          <div>
-            <p id="budget-status" class="transaction-status" role="status"></p>
-            <p id="budget-empty-state" class="empty-state">Set a spending limit to start tracking a category.</p>
-            <ul id="budget-list" class="budget-list" aria-label="Category budgets"></ul>
           </div>
-        </div>
-      </section>
+        </section>
+
+        <section class="card" aria-labelledby="tithing-heading">
+          <h2 id="tithing-heading">Tithing</h2>
+          <dl class="tithing-total" aria-live="polite" aria-atomic="true">
+            <div>
+              <dt>Set aside for the budget month</dt>
+              <dd id="tithing-total">$0.00</dd>
+            </div>
+          </dl>
+          <p class="transaction-description">10% of every paycheck is set aside automatically.</p>
+        </section>
+      </div>
     </main>
   </body>
 </html>

@@ -21,3 +21,8 @@ Each milestone leaves a working `index.html` you can open in a browser. For each
 
 - [x] **Develop.** Show monthly income, outflows, and the remaining balance, with a spending chart by category. Carry each month's ending balance forward, including through months with no transactions. Refine the layout for desktop and mobile. Use HTML, CSS, and vanilla JavaScript throughout. Keep the two-week reminder in the user's calendar.
 - [x] **Test.** Enter a $1,000 paycheck, $600 rent, and $100 savings in January. Verify that January shows $1,000 in income, $700 in outflows, $300 remaining, and the correct chart totals. Leave February empty and add $50 in March groceries. Verify that February carries $300 forward and March ends with $250. At desktop and phone widths, check that the chart is readable and the controls fit without horizontal scrolling.
+
+## Milestone 5 · Automatic paycheck tithing
+
+- [x] **Develop.** Set aside 10% of each paycheck as a Tithing outflow, rounded to the nearest cent per paycheck. Show the amount set aside for the selected budget month next to Monthly budgets. Calculate the total from saved paychecks so edits and deletions update it automatically.
+- [x] **Test.** Add a $100 paycheck and a $50 scholarship in January. Check that January shows $150 in income, $10 in outflows, $140 remaining, and $10 set aside in the Tithing card. Edit the paycheck to $120 and check that tithing increases to $12. Move the paycheck to February and check both months, then delete it and confirm the February set-aside returns to $0.

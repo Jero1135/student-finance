@@ -33,6 +33,7 @@ const budgetStatus = document.querySelector("#budget-status");
 const budgetEmptyState = document.querySelector("#budget-empty-state");
 const budgetList = document.querySelector("#budget-list");
 const budgetStorageError = document.querySelector("#budget-storage-error");
+const tithingTotal = document.querySelector("#tithing-total");
 
 const storageKey = "student-finance-transactions";
 const budgetStorageKey = "student-finance-budgets";
@@ -163,6 +164,15 @@ function signedAmount(transaction) {
   return transaction.type === "income" ? cents : -cents;
 }
 
+function paycheckTithing(transaction) {
+  if (transaction.type !== "income" || transaction.category !== "Paycheck") {
+    return 0n;
+  }
+
+  // Dividing cents by 10 gives 10%. Adding 5 rounds half a cent up.
+  return (BigInt(transaction.amountInCents) + 5n) / 10n;
+}
+
 function transactionRow(transaction) {
   const row = document.createElement("li");
   row.className = "transaction";
@@ -177,6 +187,10 @@ function transactionRow(transaction) {
   date.dateTime = transaction.date;
   date.textContent = dateFormatter.format(new Date(`${transaction.date}T00:00:00Z`));
   metadata.append(isIncome ? "Income · " : "Expense · ", date);
+  const setAside = paycheckTithing(transaction);
+  if (setAside > 0n) {
+    metadata.append(` · ${formatMoney(setAside)} set aside for tithing`);
+  }
   details.append(category, metadata);
 
   const amount = document.createElement("span");
@@ -217,6 +231,7 @@ function summarizeMonth(month) {
   let openingBalance = 0n;
   let income = 0n;
   let outflows = 0n;
+  let tithing = 0n;
   const spendingByCategory = new Map();
 
   for (const transaction of transactions) {
@@ -226,19 +241,29 @@ function summarizeMonth(month) {
     }
 
     const amount = signedAmount(transaction);
+    const setAside = paycheckTithing(transaction);
     if (transactionMonth < month) {
       // All earlier activity carries forward, even across months with no entries.
-      openingBalance += amount;
-    } else if (transaction.type === "income") {
+      openingBalance += amount - setAside;
+      continue;
+    }
+
+    const isIncome = transaction.type === "income";
+    if (isIncome) {
       income += amount;
-    } else {
-      const spent = spendingByCategory.get(transaction.category) ?? 0n;
-      outflows -= amount;
-      spendingByCategory.set(transaction.category, spent - amount);
+    }
+    tithing += setAside;
+
+    const outflow = isIncome ? setAside : -amount;
+    if (outflow > 0n) {
+      const category = isIncome ? "Tithing" : transaction.category;
+      const spent = spendingByCategory.get(category) ?? 0n;
+      outflows += outflow;
+      spendingByCategory.set(category, spent + outflow);
     }
   }
 
-  return { openingBalance, income, outflows, spendingByCategory };
+  return { openingBalance, income, outflows, spendingByCategory, tithing };
 }
 
 function percentOf(amount, total) {
@@ -487,14 +512,16 @@ function budgetRow(budget, spent) {
 
 function renderBudgets() {
   const month = budgetMonth.value;
-  const { spendingByCategory } = summarizeMonth(month);
+  const { spendingByCategory, tithing } = summarizeMonth(month);
+  const hasValidMonth = isValidDate(`${month}-01`);
+  tithingTotal.textContent = hasValidMonth ? formatMoney(tithing) : "—";
 
   const monthlyBudgets = budgets.filter((budget) => budget.month === month);
   monthlyBudgets.sort((first, second) => first.category.localeCompare(second.category));
   budgetList.replaceChildren(...monthlyBudgets.map((budget) =>
     budgetRow(budget, spendingByCategory.get(budget.category) ?? 0n)));
   budgetEmptyState.hidden = monthlyBudgets.length > 0;
-  budgetEmptyState.textContent = isValidDate(`${month}-01`)
+  budgetEmptyState.textContent = hasValidMonth
     ? "Set a spending limit to start tracking a category."
     : "Choose a month to see its spending limits.";
 }
