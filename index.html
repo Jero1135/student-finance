@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Finance</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="app-header-inner">
+        <span class="app-icon" aria-hidden="true">$</span>
+        <h1>Student Finance</h1>
+      </div>
+    </header>
+
+    <main class="app">
+      <section aria-labelledby="overview-heading">
+        <div class="overview-header">
+          <h2 id="overview-heading">Monthly overview</h2>
+          <div class="field overview-month-field">
+            <label for="overview-month">Overview month</label>
+            <input id="overview-month" type="month" placeholder="YYYY-MM"
+                   aria-describedby="overview-month-error" required>
+            <p id="overview-month-error" class="error" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="overview-grid">
+          <div class="overview-totals">
+            <section class="balance-card" aria-labelledby="balance-heading">
+              <h3 id="balance-heading">Remaining balance</h3>
+              <p id="balance" aria-live="polite" aria-atomic="true">$0.00</p>
+            </section>
+
+            <dl class="card monthly-totals">
+              <div>
+                <dt>Opening balance</dt>
+                <dd id="opening-balance">$0.00</dd>
+              </div>
+              <div>
+                <dt>Income</dt>
+                <dd id="monthly-income">$0.00</dd>
+              </div>
+              <div>
+                <dt>Outflows</dt>
+                <dd id="monthly-outflows">$0.00</dd>
+              </div>
+            </dl>
+          </div>
+
+          <section class="card spending-card" aria-labelledby="spending-heading">
+            <h3 id="spending-heading">Spending by category</h3>
+            <p id="spending-empty" class="empty-state">No outflows recorded for this month.</p>
+            <p id="spending-caption" class="chart-caption" hidden>Share of monthly outflows</p>
+            <ul id="spending-chart" class="spending-chart" aria-label="Monthly outflows by category"></ul>
+          </section>
+        </div>
+      </section>
+
+      <p id="storage-error" class="storage-error" role="alert" hidden></p>
+      <div class="workspace">
+        <section class="card" aria-labelledby="add-heading">
+          <h2 id="add-heading">Add a transaction</h2>
+          <form id="transaction-form" novalidate>
+            <div class="field">
+              <label for="transaction-type">Type</label>
+              <select id="transaction-type" name="type">
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="category">Category</label>
+              <select id="category" name="category" required></select>
+            </div>
+            <div class="field">
+              <label for="date">Date</label>
+              <input id="date" name="date" type="date" aria-describedby="date-error" required>
+              <p id="date-error" class="error" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="amount">Amount (USD)</label>
+              <input id="amount" name="amount" type="text" inputmode="decimal"
+                     placeholder="0.00" autocomplete="off" aria-describedby="amount-error" required>
+              <p id="amount-error" class="error" role="alert"></p>
+            </div>
+            <div class="form-actions">
+              <button id="submit-transaction" type="submit">Add transaction</button>
+              <button id="cancel-edit" class="secondary-button" type="button" hidden>Cancel</button>
+            </div>
+          </form>
+          <p id="transaction-status" class="transaction-status" role="status"></p>
+        </section>
+
+        <section class="card" aria-labelledby="transactions-heading">
+          <h2 id="transactions-heading">Transactions</h2>
+          <div class="month-filter">
+            <div class="field">
+              <label for="filter-month">Filter by month</label>
+              <input id="filter-month" type="month" placeholder="YYYY-MM">
+            </div>
+            <button id="clear-filter" class="secondary-button" type="button">All months</button>
+          </div>
+          <p id="empty-state" class="empty-state">Add an income or expense to get started.</p>
+          <ul id="transactions" class="transactions"></ul>
+        </section>
+      </div>
+
+      <section class="card budgets" aria-labelledby="budgets-heading">
+        <h2 id="budgets-heading">Monthly budgets</h2>
+        <p id="budget-storage-error" class="storage-error" role="alert" hidden></p>
+        <div class="budget-layout">
+          <form id="budget-form" novalidate>
+            <div class="field">
+              <label for="budget-month">Budget month</label>
+              <input id="budget-month" type="month" placeholder="YYYY-MM"
+                     aria-describedby="budget-month-error" required>
+              <p id="budget-month-error" class="error" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="budget-category">Budget category</label>
+              <select id="budget-category" required></select>
+            </div>
+            <div class="field">
+              <label for="budget-limit">Spending limit (USD)</label>
+              <input id="budget-limit" type="text" inputmode="decimal" placeholder="0.00"
+                     autocomplete="off" aria-describedby="budget-limit-error" required>
+              <p id="budget-limit-error" class="error" role="alert"></p>
+            </div>
+            <button type="submit">Save limit</button>
+          </form>
+          <div>
+            <p id="budget-status" class="transaction-status" role="status"></p>
+            <p id="budget-empty-state" class="empty-state">Set a spending limit to start tracking a category.</p>
+            <ul id="budget-list" class="budget-list" aria-label="Category budgets"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

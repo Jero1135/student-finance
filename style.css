@@ -1,0 +1,452 @@
+:root {
+  --royal: #002e5d;
+  --navy: #003da5;
+  --white: #fff;
+  --page: #f3f6fb;
+  --text: #142944;
+  --muted: #485e78;
+  --line: #dce4ef;
+  --control-border: #7b8ca5;
+  --error: #a43030;
+
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text);
+  background: var(--page);
+  line-height: 1.5;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.app, .app-header-inner {
+  width: min(100% - 2rem, 62rem);
+  margin: 0 auto;
+}
+
+.app {
+  padding: clamp(1.5rem, 4.5vw, 3rem) 0;
+}
+
+.app-header {
+  border-top: 4px solid var(--royal);
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+
+.app-header-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 4.25rem;
+}
+
+.app-icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.65rem;
+  background: var(--navy);
+  color: var(--white);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+h1, h2, h3, p, dl, dd {
+  margin: 0;
+}
+
+h1 {
+  color: var(--navy);
+  font-size: clamp(1.25rem, 4vw, 1.5rem);
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.overview-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.overview-header h2 {
+  color: var(--navy);
+  font-size: clamp(1.45rem, 4vw, 1.85rem);
+  line-height: 1.2;
+}
+
+.overview-month-field {
+  width: min(100%, 15rem);
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1.25rem;
+}
+
+.overview-totals {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+}
+
+.balance-card {
+  padding: clamp(1.5rem, 5vw, 2.75rem);
+  border-radius: 1rem;
+  background:
+    linear-gradient(125deg, transparent 72%, rgb(255 255 255 / 9%) 72% 78%, transparent 78%),
+    linear-gradient(125deg, transparent 83%, rgb(255 255 255 / 7%) 83%),
+    linear-gradient(110deg, var(--navy) 20%, var(--royal));
+  color: var(--white);
+  box-shadow: 0 0.75rem 1.75rem rgb(0 46 93 / 14%);
+}
+
+.balance-card h3 {
+  color: #dce8fa;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.monthly-totals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem 1rem;
+}
+
+.monthly-totals dt {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.monthly-totals dd {
+  margin-top: 0.25rem;
+  color: var(--navy);
+  font-size: clamp(1rem, 2.2vw, 1.35rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.spending-card h3 {
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.chart-caption {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.spending-chart {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.spending-chart:not(:empty) {
+  margin-top: 1rem;
+}
+
+.spending-label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.spending-label strong {
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.spending-track {
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #e5edf8;
+}
+
+.spending-bar {
+  min-width: 2px;
+  height: 0.5rem;
+  border-radius: inherit;
+  background: var(--royal);
+}
+
+#balance {
+  margin-top: 0.12em;
+  font-size: clamp(2.75rem, 8vw, 4.5rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.workspace, .budget-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 1.25rem;
+}
+
+.workspace, .budgets {
+  margin-top: 1.25rem;
+}
+
+.card {
+  padding: clamp(1.125rem, 4vw, 1.75rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--white);
+  box-shadow: 0 0.25rem 1rem rgb(0 46 93 / 5%);
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input, select, button {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.875rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--control-border);
+  border-radius: 0.625rem;
+  background: var(--white);
+  color: inherit;
+  font: inherit;
+}
+
+input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+button {
+  border-color: var(--royal);
+  background: var(--royal);
+  color: var(--white);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--navy);
+  background: var(--navy);
+}
+
+:is(input, select, button):focus-visible {
+  outline: 3px solid var(--royal);
+  outline-offset: 2px;
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.secondary-button {
+  width: auto;
+  border-color: var(--control-border);
+  background: var(--white);
+  color: var(--royal);
+}
+
+.secondary-button:hover {
+  border-color: var(--royal);
+  background: var(--page);
+}
+
+.form-actions, .month-filter, .transaction-actions {
+  display: flex;
+  align-items: end;
+  gap: 0.5rem;
+}
+
+.month-filter {
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+}
+
+.month-filter .field {
+  flex: 1 1 10rem;
+}
+
+.error {
+  color: var(--error);
+  font-size: 0.875rem;
+}
+
+.error:empty {
+  position: absolute;
+}
+
+.empty-state, .transaction-status, .transaction-description {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.empty-state {
+  margin-top: 1.25rem;
+  padding: 1.75rem 1rem;
+  border-radius: 0.625rem;
+  background: var(--page);
+  text-align: center;
+}
+
+.transaction-status:not(:empty) {
+  margin-top: 0.75rem;
+}
+
+.storage-error {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #ead0d0;
+  border-radius: 0.625rem;
+  background: #fff5f5;
+  color: var(--error);
+}
+
+.transactions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.transactions:not(:empty) {
+  margin-top: 0.5rem;
+}
+
+.transaction {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.transaction:last-child {
+  border-bottom: 0;
+}
+
+.transaction-amount {
+  text-align: right;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.transaction-amount.income {
+  color: var(--royal);
+}
+
+.transaction-actions {
+  grid-column: 1 / -1;
+}
+
+.transaction-actions button {
+  min-height: 2.25rem;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.875rem;
+}
+
+.budget-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.budget-list:not(:empty) {
+  margin-top: 1.25rem;
+}
+
+.budget-row {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.625rem;
+  background: var(--page);
+  overflow-wrap: anywhere;
+}
+
+.budget-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.budget-summary span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.budget-row progress {
+  width: 100%;
+  height: 0.65rem;
+  accent-color: var(--royal);
+}
+
+.budget-remaining {
+  color: var(--navy);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.over-budget {
+  border-color: #ead0d0;
+  background: #fff5f5;
+}
+
+.over-budget progress {
+  accent-color: var(--error);
+}
+
+.over-budget .budget-remaining {
+  color: var(--error);
+}
+
+@media (max-width: 40rem) {
+  .overview-grid, .workspace, .budget-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .budget-layout {
+    gap: 0;
+  }
+}
